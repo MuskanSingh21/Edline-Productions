@@ -1,48 +1,54 @@
-import { ArrowUpRight } from "lucide-react";
-import SectionLabel from "../components/common/SectionLabel";
+
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
 import { workProjects } from "../data/WorkData";
+import VideoCard from "../components/common/VideoCard";
 
 const FeaturedWork = () => {
+  const featuredProjects = workProjects.slice(0, 4);
+
   return (
     <section className="featured-work section-padding">
-      <div className="featured-work__intro">
-        <SectionLabel>SELECTED PROJECTS</SectionLabel>
 
-        <h2>
-          A Look at
-          <br />
-          <span>Our Work.</span>
-        </h2>
+      <div className="featured-work__heading">
 
-        <p>
-          Videos, campaigns and digital
-          projects we've worked on.
-        </p>
+        <div>
+          <span className="section-eyebrow">
+            SELECTED PROJECTS
+          </span>
 
-        <a href="/work" className="text-link">
+          <h2>
+            A Look at
+            <br />
+            <span>Our Work.</span>
+          </h2>
+
+          <p>
+            Videos, campaigns and digital projects
+            we've brought to life.
+          </p>
+        </div>
+
+        <Link
+          to="/work"
+          className="featured-work__view-all"
+        >
           View All Projects
-          <ArrowUpRight size={17} />
-        </a>
+          <ArrowRight size={18} />
+        </Link>
+
       </div>
 
       <div className="featured-work__grid">
-        {workProjects.map((project) => (
-          <article
-            className="project-card"
+        {featuredProjects.map((project) => (
+          <VideoCard
             key={project.id}
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-            />
-
-            <div className="project-card__info">
-              <h3>{project.title}</h3>
-              <p>{project.category}</p>
-            </div>
-          </article>
+            project={project}
+          />
         ))}
       </div>
+
     </section>
   );
 };

@@ -6,13 +6,16 @@ export interface Service {
   icon: string;
 }
 
+
 export interface WorkProject {
   id: number;
   title: string;
   category: string;
-  image: string;
-  description?: string;
+  video: string;
+  poster: string;
+  description: string;
 }
+
 
 export interface NavLink {
   label: string;
