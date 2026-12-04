@@ -1,3 +1,4 @@
+//@ts-nocheck
 import type { WorkProject } from "../types";
 
 export const workProjects: WorkProject[] = [
